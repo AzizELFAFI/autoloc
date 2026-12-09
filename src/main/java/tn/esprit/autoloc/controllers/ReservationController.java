@@ -32,6 +32,12 @@ public class ReservationController {
         return reservationService.consulterReservations();
     }
 
+    @GetMapping("/client/{idClient}")
+    @Operation(summary = "Afficher les réservations effectuées par un client")
+    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
+
     @GetMapping("/getById/{idReservation}")
     public Reservation getReservationById(@PathVariable Long idReservation) {
         return reservationService.consulterReservationById(idReservation);

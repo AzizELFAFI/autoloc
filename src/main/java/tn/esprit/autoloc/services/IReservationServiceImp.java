@@ -29,6 +29,11 @@ public class IReservationServiceImp implements IReservationService {
     }
 
     @Override
+    public List<Reservation> getReservationsByClient(Long idClient) {
+        return reservationRepository.findReservationsByClient(idClient);
+    }
+
+    @Override
     public Reservation consulterReservationById(long idReservation) {
         return reservationRepository.findById(idReservation).orElse(null);
     }

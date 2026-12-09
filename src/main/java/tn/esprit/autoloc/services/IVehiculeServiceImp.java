@@ -7,6 +7,8 @@ import tn.esprit.autoloc.entities.Vehicule;
 import tn.esprit.autoloc.repositories.VehiculeRepository;
 import tn.esprit.autoloc.entities.Equipement;
 import tn.esprit.autoloc.repositories.EquipementRepository;
+import tn.esprit.autoloc.entities.enums.CategorieVehicule;
+import tn.esprit.autoloc.entities.enums.StatutVehicule;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
@@ -95,5 +97,35 @@ public class IVehiculeServiceImp implements IVehiculeService {
         System.out.println("Nombre total de véhicules : " + nombreTotalVehicules);
         System.out.println("Date et heure de génération : " + LocalDateTime.now());
         System.out.println("===================================");
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.findVehiculesByAgence(idAgence);
+    }
+
+    @Override
+    public List<Vehicule> rechercherParMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    @Override
+    public List<Vehicule> rechercherParCategorie(CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    @Override
+    public List<Vehicule> rechercherParStatut(StatutVehicule statut) {
+        return vehiculeRepository.findByStatut(statut);
+    }
+
+    @Override
+    public List<Vehicule> rechercherParMarqueContient(String marque) {
+        return vehiculeRepository.findByMarqueContaining(marque);
+    }
+
+    @Override
+    public List<Vehicule> rechercherParModeleCommencePar(String modele) {
+        return vehiculeRepository.findByModeleStartingWith(modele);
     }
 }

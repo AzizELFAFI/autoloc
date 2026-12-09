@@ -5,6 +5,8 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entities.Vehicule;
+import tn.esprit.autoloc.entities.enums.CategorieVehicule;
+import tn.esprit.autoloc.entities.enums.StatutVehicule;
 import tn.esprit.autoloc.services.IVehiculeService;
 
 import java.util.List;
@@ -50,5 +52,41 @@ public class VehiculeController {
     @PutMapping("/desaffecterEquipement/{idVehicule}/{idEquipement}")
     public Vehicule desaffecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
         return vehiculeService.desaffecterEquipement(idVehicule, idEquipement);
+    }
+
+    @GetMapping("/agence/{idAgence}")
+    @Operation(summary = "Afficher les véhicules appartenant à une agence")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+
+    @GetMapping("/rechercherParMarque")
+    @Operation(summary = "Rechercher les véhicules par marque")
+    public List<Vehicule> rechercherParMarque(@RequestParam String marque) {
+        return vehiculeService.rechercherParMarque(marque);
+    }
+
+    @GetMapping("/rechercherParCategorie")
+    @Operation(summary = "Rechercher les véhicules par catégorie")
+    public List<Vehicule> rechercherParCategorie(@RequestParam CategorieVehicule categorie) {
+        return vehiculeService.rechercherParCategorie(categorie);
+    }
+
+    @GetMapping("/rechercherParStatut")
+    @Operation(summary = "Rechercher les véhicules par statut")
+    public List<Vehicule> rechercherParStatut(@RequestParam StatutVehicule statut) {
+        return vehiculeService.rechercherParStatut(statut);
+    }
+
+    @GetMapping("/rechercherParMarqueContient")
+    @Operation(summary = "Rechercher les véhicules dont la marque contient une chaîne")
+    public List<Vehicule> rechercherParMarqueContient(@RequestParam String marque) {
+        return vehiculeService.rechercherParMarqueContient(marque);
+    }
+
+    @GetMapping("/rechercherParModeleCommencePar")
+    @Operation(summary = "Rechercher les véhicules dont le modèle commence par une chaîne")
+    public List<Vehicule> rechercherParModeleCommencePar(@RequestParam String modele) {
+        return vehiculeService.rechercherParModeleCommencePar(modele);
     }
 }

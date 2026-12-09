@@ -64,4 +64,14 @@ public class IAgenceServiceImp implements IAgenceService {
         System.out.println("Date et heure de la vérification : " + LocalDateTime.now());
         System.out.println("===================================");
     }
+
+    @Override
+    public List<Agence> rechercherParVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    @Override
+    public List<Agence> rechercherParNomSeTerminePar(String nom) {
+        return agenceRepository.findByNomEndingWith(nom);
+    }
 }

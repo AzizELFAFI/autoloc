@@ -46,4 +46,16 @@ public class AgenceController {
     public Agence ajouterAgenceEtAffecterVehicules(@RequestBody Agence agence) {
         return agenceService.ajouterAgenceEtAffecterVehicules(agence);
     }
+
+    @GetMapping("/rechercherParVille")
+    @Operation(summary = "Rechercher les agences par ville")
+    public List<Agence> rechercherParVille(@RequestParam String ville) {
+        return agenceService.rechercherParVille(ville);
+    }
+
+    @GetMapping("/rechercherParNomSeTerminePar")
+    @Operation(summary = "Rechercher les agences dont le nom se termine par une chaîne")
+    public List<Agence> rechercherParNomSeTerminePar(@RequestParam String nom) {
+        return agenceService.rechercherParNomSeTerminePar(nom);
+    }
 }

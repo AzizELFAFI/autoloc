@@ -55,6 +55,7 @@ public class Vehicule {
 
 
     // 1 Vehicule -> N Reservations
+    @JsonIgnore
     @OneToMany(mappedBy = "vehicule")
     private List<Reservation> reservations = new ArrayList<>();
 }
