@@ -6,6 +6,7 @@ import tn.esprit.autoloc.entities.Client;
 import tn.esprit.autoloc.repositories.ClientRepository;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @Service
 @AllArgsConstructor
@@ -27,7 +28,7 @@ public class IClientServiceImp implements IClientService {
             throw new IllegalArgumentException("Le client ne peut pas être null");
         }
         if (!clientRepository.existsById(client.getIdClient())) {
-            throw new RuntimeException("Client non trouvé avec l'ID: " + client.getIdClient());
+            throw new NoSuchElementException("Client non trouvé avec l'ID: " + client.getIdClient());
         }
         return clientRepository.save(client);
     }
@@ -40,13 +41,13 @@ public class IClientServiceImp implements IClientService {
     @Override
     public Client consulterClientById(long idClient) {
         return clientRepository.findById(idClient)
-                .orElseThrow(() -> new RuntimeException("Client non trouvé avec l'ID: " + idClient));
+                .orElseThrow(() -> new NoSuchElementException("Client non trouvé avec l'ID: " + idClient));
     }
 
     @Override
     public void supprimerClientById(long idClient) {
         if (!clientRepository.existsById(idClient)) {
-            throw new RuntimeException("Client non trouvé avec l'ID: " + idClient);
+            throw new NoSuchElementException("Client non trouvé avec l'ID: " + idClient);
         }
         clientRepository.deleteById(idClient);
     }
